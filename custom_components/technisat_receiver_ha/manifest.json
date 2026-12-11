@@ -1,7 +1,7 @@
 {
   "domain": "technisat_receiver_ha",
   "name": "TechniSat Receiver HA",
-  "codeowners": [],
+  "codeowners": ["@teddybaerd"],
   "config_flow": true,
   "dependencies": ["network"],
   "documentation": "https://github.com/teddybaerd/technisat_receiver_ha",
