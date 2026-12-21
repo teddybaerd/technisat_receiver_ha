@@ -20,7 +20,7 @@ import pytest  # noqa: E402
 
 @pytest.fixture(autouse=True)
 def _allow_sockets(request):
-    """pytest-homeassistant-custom-component blocks sockets; we need localhost UDP."""
+    """The Home Assistant pytest plugin blocks sockets; we need localhost UDP."""
     try:
         request.getfixturevalue("socket_enabled")
     except pytest.FixtureLookupError:

@@ -1,4 +1,4 @@
-"""Integration tests (need pytest-homeassistant-custom-component)."""
+"""Integration tests (need pytest-homeassistant)."""
 
 from __future__ import annotations
 
@@ -7,11 +7,9 @@ from unittest.mock import patch
 
 import pytest
 
-pytest.importorskip("pytest_homeassistant_custom_component")
-
 from homeassistant.const import CONF_HOST  # noqa: E402
 from homeassistant.data_entry_flow import FlowResultType  # noqa: E402
-from pytest_homeassistant_custom_component.common import MockConfigEntry  # noqa: E402
+from pytest_homeassistant.common import MockConfigEntry  # noqa: E402
 
 from custom_components.technisat_receiver_ha.const import (  # noqa: E402
     CONF_PIN,
@@ -26,7 +24,7 @@ from ts_protocol import TechniSatClient  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
-def _enable(enable_custom_integrations):
+def _enable():
     with patch("custom_components.technisat_receiver_ha.coordinator.async_search", return_value=set()):
         yield
 
